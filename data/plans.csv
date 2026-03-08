@@ -1,0 +1,5 @@
+plan_id,plan_name,monthly_price,plan_tier
+1,Starter,19,Basic
+2,Growth,39,Standard
+3,Professional,79,Advanced
+4,Enterprise,199,Premium

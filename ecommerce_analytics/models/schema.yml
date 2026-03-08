@@ -1,0 +1,52 @@
+version: 2
+
+models:
+
+  - name: stg_customers
+    description: Cleaned customer data
+    columns:
+
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_subscriptions
+    description: Cleaned subscription records
+    columns:
+
+      - name: subscription_id
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+
+  - name: stg_plans
+    description: Subscription plans
+    columns:
+
+      - name: plan_id
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_payments
+    description: Payment records
+    columns:
+
+      - name: payment_id
+        tests:
+          - not_null
+          - unique
+
+      - name: subscription_id
+        tests:
+          - relationships:
+              to: ref('stg_subscriptions')
+              field: subscription_id

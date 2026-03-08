@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+
+  - name: raw_data
+    description: Raw source data loaded from CSV files
+
+    tables:
+
+      - name: customers
+        description: Raw customer dataset
+
+      - name: subscriptions
+        description: Raw subscription dataset
+
+      - name: plans
+        description: Raw pricing plans
+
+      - name: payments
+        description: Raw payment records
