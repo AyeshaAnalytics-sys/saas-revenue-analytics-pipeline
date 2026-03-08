@@ -1,17 +1,51 @@
 # Modern E-commerce Revenue Analytics (dbt + DuckDB)
 
-End-to-end analytics pipeline for analyzing **subscription-based e-commerce revenue metrics** using **SQL, dbt, DuckDB, and Python**.
+End-to-end analytics pipeline for analyzing **subscription-based SaaS / e-commerce revenue metrics** using **SQL, dbt, DuckDB, and Python**.
 
-This project demonstrates how modern data teams transform raw operational data into **business-ready KPIs and executive dashboards**.
+This project demonstrates how modern analytics teams transform **raw operational data into business-ready KPIs and executive dashboards**.
 
-The pipeline models subscription revenue data and generates insights into:
+The pipeline models subscription revenue data and produces insights into:
 
 * Monthly Recurring Revenue (MRR)
 * Annual Recurring Revenue (ARR)
-* Churn Rate
+* Customer Churn Rate
 * Net Revenue Retention (NRR)
 * Customer Lifetime Value (LTV)
 * Cohort Retention
+* MRR Movement (New / Expansion / Contraction / Churn)
+
+---
+
+# Project Overview
+
+This project demonstrates a modern **Analytics Engineering workflow** applied to a subscription-based business.
+
+Architecture:
+
+Raw Data → DuckDB Warehouse → dbt Transformations → KPI Models → Python Analytics → Executive Dashboards
+
+The project mirrors how modern data teams structure analytics pipelines to ensure **reliable metrics, modular transformations, and scalable reporting**.
+
+---
+
+# Tech Stack
+
+Data Warehouse
+• DuckDB
+
+Transformation Layer
+• dbt (data build tool)
+
+Programming
+• Python
+• Pandas
+
+Visualization
+• Matplotlib
+• Seaborn
+
+Data Modeling
+• SQL
 
 ---
 
@@ -25,158 +59,140 @@ dbt Data Transformations (Staging → Core Models → Metrics)
 ↓
 KPI Aggregations
 ↓
-Python Visualizations
+Python Visualization
 ↓
 Executive KPI Dashboard
 
 ---
 
-# Tech Stack
-
-**Data Warehouse**
-
-* DuckDB
-
-**Transformation Layer**
-
-* dbt (data build tool)
-
-**Programming**
-
-* Python
-* Pandas
-
-**Visualization**
-
-* Matplotlib
-
-**Data Modeling**
-
-* SQL
-
----
-
 # Project Structure
 
-```
 modern-ecommerce-analytics/
-│
-├── dashboards/            # Generated KPI visualizations
-│
-├── data/                  # Raw source datasets
-│
-├── docs/                  # Architecture and documentation
-│
-├── ecommerce_analytics/   # dbt project
-│   ├── models/
-│   │   ├── staging/
-│   │   ├── marts/
-│   │   │   ├── core/
-│   │   │   ├── metrics/
-│   │   │   └── kpis/
-│   │   └── fact_subscription_revenue.sql
-│   │
-│   ├── macros/
-│   ├── tests/
-│   ├── snapshots/
-│   └── seeds/
-│
-├── exports/               # Exported KPI tables
-│
-├── export_kpis.py         # KPI extraction script
-├── inspect_table.py       # DB inspection utility
-├── visualize_kpis.py      # KPI visualization script
-│
-└── README.md
+
+dashboards/
+arr_trend.png
+churn_rate.png
+cohort_retention.png
+customer_ltv_distribution.png
+executive_kpi_dashboard.png
+mrr_movement.png
+mrr_trend.png
+nrr_trend.png
+
+data/
+customers.csv
+payments.csv
+plans.csv
+subscriptions.csv
+
+docs/
+analytics_pipeline_architecture.png
+dbt_lineage_diagram.png
+
+ecommerce_analytics/  (dbt project)
+
+models/
+staging/
+stg_customers.sql
+stg_payments.sql
+stg_plans.sql
+stg_subscriptions.sql
+
 ```
+marts/  
+    core/  
+    metrics/  
+    kpis/  
+
+fact_subscription_revenue.sql  
+```
+
+scripts/
+export_kpis.py
+inspect_table.py
+visualize_kpis.py
+
+exports/
 
 ---
 
 # Data Sources
 
-The project uses synthetic subscription business data.
+The project uses subscription business datasets.
 
 Tables include:
 
-### Customers
+Customers
+Customer metadata and signup information.
 
-Customer information including account creation and demographic details.
+Plans
+Subscription plan tiers and pricing.
 
-### Plans
+Subscriptions
+Active customer subscriptions.
 
-Subscription plans with pricing tiers.
-
-### Subscriptions
-
-Active subscriptions linking customers to plans.
-
-### Payments
-
-Payment transactions tied to subscription billing cycles.
+Payments
+Billing transactions for subscriptions.
 
 ---
 
 # Data Modeling
 
-The dbt project follows a **modern analytics engineering layered architecture**.
+The dbt project follows a **layered analytics engineering architecture**.
 
-### Staging Layer
+Staging Layer
 
 Cleans and standardizes raw source data.
 
 Examples:
 
-* `stg_customers.sql`
-* `stg_payments.sql`
-* `stg_plans.sql`
-* `stg_subscriptions.sql`
+stg_customers.sql
+stg_payments.sql
+stg_plans.sql
+stg_subscriptions.sql
 
 Responsibilities:
 
-* column renaming
-* data cleaning
-* type casting
-* standard schema formatting
+• column renaming
+• data cleaning
+• schema standardisation
+• type casting
 
 ---
 
-### Core Model
+Core Fact Model
 
-`fact_subscription_revenue.sql`
+fact_subscription_revenue.sql
 
-Central fact table representing revenue events.
+Central revenue fact table containing:
 
-Contains metrics such as:
-
-* subscription revenue
-* payment status
-* billing timestamps
-* customer relationships
+• subscription revenue
+• billing timestamps
+• payment records
+• customer relationships
 
 ---
 
-### Metrics Layer
+Metrics Layer
 
-Derived models that calculate key subscription business metrics:
+Derived models calculating subscription metrics:
 
-Examples:
-
-* Monthly Recurring Revenue (MRR)
-* Net Revenue Retention
-* Revenue Movement
-* Churn Events
+• Monthly Recurring Revenue (MRR)
+• Net Revenue Retention
+• Revenue movement
+• Churn events
 
 ---
 
-### KPI Layer
+KPI Layer
 
-Aggregated business metrics designed for dashboards and reporting.
+Aggregated datasets designed for dashboards and executive reporting.
 
 ---
 
 # Business Questions Answered
 
-This project helps answer critical subscription business questions:
+This project answers key subscription business questions:
 
 1. How is **Monthly Recurring Revenue evolving over time?**
 2. What is the **customer churn rate?**
@@ -187,152 +203,112 @@ This project helps answer critical subscription business questions:
 
 ---
 
-# Example KPI Visualizations
+# Skills Demonstrated
 
-The pipeline generates visualizations including:
+Analytics Engineering
 
-* ARR trend
-* MRR trend
-* MRR movement
-* Net Revenue Retention
-* Customer LTV distribution
-* Cohort retention
-* Churn rate
-* Executive KPI dashboard
+• dbt transformation layers (staging → mart models)
+• Modular SQL modelling
+• Version-controlled data transformations
 
-All charts are saved inside:
+Data Engineering
 
-```
-dashboards/
-```
+• DuckDB analytical warehouse
+• ELT pipeline architecture
+• Data validation and transformation
+
+Data Analytics
+
+• SaaS revenue metrics modelling
+• Cohort retention analysis
+• KPI framework design
+
+Visualization
+
+• Python (Pandas, Matplotlib, Seaborn)
+• Automated KPI dashboards
+
+---
+
+# Example Dashboard
+
+![Executive KPI Dashboard](dashboards/executive_kpi_dashboard.png)
 
 ---
 
 # Setup Instructions
 
-## 1. Clone the Repository
+Clone the repository
 
-```
 git clone https://github.com/YOUR_USERNAME/modern-ecommerce-analytics.git
 cd modern-ecommerce-analytics
-```
 
----
+Create virtual environment
 
-## 2. Create Virtual Environment
-
-```
 python -m venv venv
-```
 
-Activate environment:
+Activate environment
 
-Windows:
-
-```
+Windows
 venv\Scripts\activate
-```
 
-Mac/Linux:
-
-```
+Mac / Linux
 source venv/bin/activate
-```
 
----
+Install dependencies
 
-## 3. Install Dependencies
-
-```
 pip install -r requirements.txt
-```
 
----
+Run dbt models
 
-## 4. Run dbt Models
-
-Navigate to the dbt project directory.
-
-```
 cd ecommerce_analytics
-```
-
-Run transformations:
-
-```
 dbt run
-```
 
-Run tests:
+Run tests
 
-```
 dbt test
-```
 
----
+Generate KPI dashboards
 
-## 5. Generate KPI Visualizations
-
-Return to root directory and run:
-
-```
 python visualize_kpis.py
-```
 
-This generates visual dashboards saved in:
+Charts will be generated inside:
 
-```
 dashboards/
-```
 
 ---
 
 # Example Metrics Produced
 
-| Metric           | Description                         |
-| ---------------- | ----------------------------------- |
-| MRR              | Monthly recurring revenue           |
-| ARR              | Annual recurring revenue            |
-| Churn Rate       | Percentage of customers lost        |
-| NRR              | Net revenue retention               |
-| LTV              | Customer lifetime value             |
-| Cohort Retention | Customer retention by signup cohort |
+MRR — Monthly recurring revenue
+ARR — Annual recurring revenue
+Churn Rate — percentage of lost customers
+NRR — net revenue retention
+LTV — customer lifetime value
+Cohort Retention — customer retention by signup month
 
 ---
 
-# Why This Project Matters
+# Why This Project
 
-Modern data teams rely on **analytics engineering workflows** to convert raw operational data into reliable business insights.
+Modern analytics teams rely on **analytics engineering workflows** to transform raw data into reliable business insights.
 
 This project demonstrates:
 
-* dimensional modeling
-* SQL transformations using dbt
-* analytics pipeline design
-* KPI calculation
-* automated reporting
-* data visualization
+• SQL-first analytics engineering design
+• dbt modelling best practices
+• SaaS subscription metrics modelling
+• Data warehouse architecture using DuckDB
+• Automated KPI visualisation pipelines
 
----
-
-# Potential Improvements
-
-Future enhancements could include:
-
-* adding Airflow orchestration
-* deploying dashboards with Streamlit
-* implementing dbt semantic layer metrics
-* building a live BI dashboard
-* adding automated data quality monitoring
+The architecture mirrors patterns used by modern data teams in companies such as **Shopify, Stripe, and Airbnb**.
 
 ---
 
 # Author
 
 Ayesha Siddiqha
+Senior Data Analyst | SQL | Python | BI | Analytics Engineering
 
-Data Analyst | Python Developer | SQL Specialist
-
-Experience in building analytics pipelines, automating data workflows, and generating business insights through data.
-
----
+Germany
+LinkedIn
