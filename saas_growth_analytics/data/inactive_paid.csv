@@ -1,0 +1,11 @@
+user_id,plan_type,country,last_event_date,days_inactive
+2,basic,US,2023-01-09,92
+4,pro,DE,2023-01-14,87
+5,basic,US,2023-01-16,85
+7,pro,US,2023-01-27,74
+8,basic,IN,2023-02-05,65
+11,basic,US,2023-02-11,59
+12,pro,DE,2023-02-16,54
+15,basic,US,2023-02-24,46
+17,pro,US,2023-03-06,36
+18,basic,UK,2023-03-06,36
