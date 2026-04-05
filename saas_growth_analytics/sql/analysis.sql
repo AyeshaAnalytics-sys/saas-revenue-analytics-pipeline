@@ -1,5 +1,4 @@
 -- ============================================================
--- DISH Data Analytics Case Study — SQL Analysis
 -- Author: Ayesha Siddiqha
 -- Dialect: DuckDB
 -- Executed via: python generate_metrics.py

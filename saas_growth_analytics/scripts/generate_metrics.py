@@ -47,14 +47,14 @@ OUTPUT_DIR = Path("data")
 CALENDAR_CTE = """
     calendar_months AS (
         SELECT
-            DATE_TRUNC('month', s.range_date)::DATE                              AS month_start,
+            DATE_TRUNC('month', s.range_date)::DATE AS month_start,
             (DATE_TRUNC('month', s.range_date) + INTERVAL '1 month'
-             - INTERVAL '1 day')::DATE                                           AS month_end,
-            strftime(DATE_TRUNC('month', s.range_date)::DATE, '%Y-%m')          AS month
+             - INTERVAL '1 day')::DATE AS month_end,
+            strftime(DATE_TRUNC('month', s.range_date)::DATE, '%Y-%m') AS month
         FROM range(
-            (SELECT DATE_TRUNC('month', MIN(start_date))        FROM subscriptions),
+            (SELECT DATE_TRUNC('month', MIN(start_date)) FROM subscriptions),
             (SELECT DATE_TRUNC('month', MAX(start_date))
-                    + INTERVAL '1 month'                         FROM subscriptions),
+                    + INTERVAL '1 month' FROM subscriptions),
             INTERVAL '1 month'
         ) AS s(range_date)
     )
@@ -66,7 +66,7 @@ SQL_MAU = """
 -- Login events excluded — they signal session start, not product engagement.
 SELECT
     strftime(DATE_TRUNC('month', event_timestamp)::DATE, '%Y-%m') AS month,
-    COUNT(DISTINCT user_id)                                        AS mau
+    COUNT(DISTINCT user_id) AS mau
 FROM events
 WHERE event_type = 'feature_used'
 GROUP BY DATE_TRUNC('month', event_timestamp)
@@ -109,7 +109,7 @@ SELECT
     month,
     plan_type,
     COUNT(DISTINCT user_id) AS active_subscriptions,
-    SUM(monthly_price)      AS mrr
+    SUM(monthly_price) AS mrr
 FROM ranked_subs
 WHERE rn = 1
 GROUP BY month, plan_type
@@ -143,9 +143,9 @@ ranked_subs AS (
 
 SELECT
     month,
-    SUM(monthly_price)                                                AS total_mrr,
+    SUM(monthly_price) AS total_mrr,
     SUM(CASE WHEN plan_type = 'basic' THEN monthly_price ELSE 0 END) AS basic_mrr,
-    SUM(CASE WHEN plan_type = 'pro'   THEN monthly_price ELSE 0 END) AS pro_mrr
+    SUM(CASE WHEN plan_type = 'pro' THEN monthly_price ELSE 0 END) AS pro_mrr
 FROM ranked_subs
 WHERE rn = 1
 GROUP BY month
@@ -174,7 +174,7 @@ active_at_start AS (
 churned AS (
     SELECT
         strftime(DATE_TRUNC('month', end_date)::DATE, '%Y-%m') AS month,
-        COUNT(DISTINCT subscription_id)                         AS churned_count
+        COUNT(DISTINCT subscription_id) AS churned_count
     FROM subscriptions
     WHERE end_date IS NOT NULL
     GROUP BY DATE_TRUNC('month', end_date)
@@ -183,12 +183,12 @@ churned AS (
 SELECT
     a.month,
     a.active_start_of_month,
-    COALESCE(c.churned_count, 0)                                         AS churned,
+    COALESCE(c.churned_count, 0) AS churned,
     ROUND(
         COALESCE(c.churned_count, 0) * 100.0
         / NULLIF(a.active_start_of_month, 0),
         1
-    )                                                                     AS churn_rate_pct
+    ) AS churn_rate_pct
 FROM active_at_start a
 LEFT JOIN churned c USING (month)
 ORDER BY month;
@@ -262,7 +262,7 @@ cohort_activity AS (
     SELECT
         c.cohort_month,
         ua.active_month,
-        COUNT(DISTINCT c.user_id)                        AS active_users,
+        COUNT(DISTINCT c.user_id) AS active_users,
         (EXTRACT(YEAR  FROM AGE(ua.active_month::DATE, c.cohort_month)) * 12
          + EXTRACT(MONTH FROM AGE(ua.active_month::DATE, c.cohort_month)))::INTEGER
                                                           AS month_number
@@ -281,7 +281,7 @@ cohort_sizes AS (
 )
 
 SELECT
-    strftime(ca.cohort_month, '%Y-%m')   AS cohort_month,
+    strftime(ca.cohort_month, '%Y-%m') AS cohort_month,
     cs.cohort_size,
     ca.month_number,
     ca.active_users,
